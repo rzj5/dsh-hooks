@@ -28,7 +28,7 @@ dsh-hooks wraps a host runtime's event middleware (an event name plus a handler 
 
 ## Install
 
-npm install dsh-hooks
+git clone https://github.com/rzj5/dsh-hooks.git && node dsh-hooks/examples/quickstart.mjs
 
 ## License
 
