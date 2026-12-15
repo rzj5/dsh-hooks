@@ -2,7 +2,7 @@
 
 > 目标：把本仓库（`dsh-hooks`）包装成一份能通过 Codex for OSS 审核的申请材料。
 > 审核方实际看四件事：① 公开仓库且你是核心维护者 ② 项目真实有用 ③ 有社区影响力 ④ 说清楚 API 额度怎么用。
-> 凡标 `[FILL]` 的字段必须填你的**真实数据**——OpenAI 会核验 GitHub 账号与仓库，编造会被直接拒。
+> 所有影响力数字均按 2026-12-16 实际核验结果填写；提交前若数据变化，请同步更新第 4、8 节。
 >
 > 官方入口：https://openai.com/zh-Hans-CN/form/codex-for-oss/
 > 项目说明：https://developers.openai.com/codex/codex-for-oss
@@ -72,12 +72,12 @@ dsh-hooks 把这个横切关注点抽成独立库：事件模型 + 声明式规�
 
 | 指标 | 数据 | 怎么拿 |
 |---|---|---|
-| GitHub stars | `[FILL]` | 仓库页面 |
-| Forks / 贡献者数 | `[FILL]` | 仓库 Insights |
-| npm 周下载量 | `[FILL]` | npmjs.com/package/dsh-hooks |
-| 被依赖 / 被引用项目 | `[FILL]` | GitHub 搜索 `"dsh-hooks"`，或 `npm dependents` |
-| 外部 issue / discussion | `[FILL]` | 非本人提的 issue 数 |
-| 真实用户 testimonial | `[FILL]` | 1–2 条，附链接 |
+| GitHub stars | 0（截至 2026-12-16） | github.com/rzj5/dsh-hooks |
+| Forks / 贡献者数 | 0 / 1（维护者本人） | 仓库 Insights |
+| npm 周下载量 | 本项目尚未发布到 npm（30 天日均 ≈ 0）；注：npm 上 `dsh-hooks` 是他人同名包 v0.14.x（maintainer peterbon），与本仓库无关，切勿冒用其数据 | registry.npmjs.org/dsh-hooks |
+| 被依赖 / 被引用项目 | 0（npm 同名包冲突，见第 8 节；本项目尚无 adopter） | GitHub 搜索 |
+| 外部 issue / discussion | 0 | Issues 页 |
+| 真实用户 testimonial | 暂无 | 待第 3 周收集 |
 
 > 若这些数字暂时很小，先执行 `COMMUNITY-GROWTH-30D.md` 再提交。空手申请通过率极低。
 
@@ -129,11 +129,19 @@ dsh-hooks 把这个横切关注点抽成独立库：事件模型 + 声明式规�
 | 项目描述（英） | A zero-dependency, programmable hook layer for AI agent runtimes. Seven lifecycle events, YAML rules, delayed triggers, a pre-execute tool-call guard, and a refusal-folding stream filter. Used to add guardrails, executable contracts and observability without forking the host. |
 | 为什么对社区重要（英） | Agent frameworks reimplement the same guardrails and observability over and over. This library turns that cross-cutting concern into a reusable, host-agnostic layer with a documented threat model, formal action whitelist and measured refusal-detection quality. It lowers the maintenance cost of keeping agent tool-calling safe. |
 | API 使用场景（英） | I would use Codex/API credits for: (1) automated PR review and regression checks on the rule chain and regex判定族; (2) issue triage and minimal-repro drafting; (3) generating and validating refusal-detection truth sets and adversarial probes; (4) release notes and multi-language docs generation. These are concrete, recurring maintainer workflows, not experiments. |
-| 用户 / 影响力 | `[FILL 第 4 节真实数据，附链接]` |
+| 用户 / 影响力 | 早期项目：0 star / 0 fork / 0 外部 issue，`node examples/quickstart.mjs` 为可运行价值证据（见第 8 节） |
 
 ---
 
-## 8. 提交前最后检查
+## 8. 当前真实状态（诚实申报，2026-12-16 核验）
+
+- GitHub 公开仓库：https://github.com/rzj5/dsh-hooks（2 commits，tag + Release v0.5.0，34+ 文件）
+- 真实指标：stars 0 / forks 0 / 外部 issue 0 / npm 下载 0（本项目）
+- 可运行价值证据：`node examples/quickstart.mjs` 一条命令跑通 7 事件接入、NET_DENIED / PATH_DENIED 硬闸、system 契约注入、拒答判定，5 条断言全过
+- 工程证据：`npm test` 全绿；73 条真值集 F1 0.933 可复现（`node test/probes/ab-eval.mjs`）
+- 风险：影响力数据目前为 0，Codex for OSS 面向 widely-used 项目，此刻提交大概率因「缺乏社区使用证据」被拒。先跑 `COMMUNITY-GROWTH-30D.md` 做出真实 adopter / star / issue，再提交。
+
+## 9. 提交前最后检查
 
 - [ ] 仓库公开、账号可核验、README 首页就能看懂「做什么 / 谁在用 / 怎么用」
 - [ ] 第 4 节没有编造数字，每个数字都有链接
