@@ -53,8 +53,11 @@
 ## 2. 三十秒上手
 
 ```bash
-npm install dsh-hooks
+git clone https://github.com/rzj5/dsh-hooks.git && cd dsh-hooks
+node examples/quickstart.mjs     # 20 行假宿主跑通七事件 + 硬闸 + 拒答折叠，零依赖
 ```
+
+> 先跑 `quickstart`：它会打印 NET_DENIED / PATH_DENIED / 契约注入 / 拒答判定的实测结果，30 秒内看到这个项目到底做什么。要在生产宿主里用，再按下面挂节点。
 
 在宿主的插件配置里挂一个节点（各宿主配置文件位置不同，见 §9.5 适配表）：
 
