@@ -10,6 +10,7 @@
 [![F1](https://img.shields.io/badge/refusal%20F1-0.933-brightgreen?style=flat-square)](#5-foldjs拒答折叠可选)
 [![License](https://img.shields.io/badge/license-MIT-black?style=flat-square)](LICENSE)
 [![Events](https://img.shields.io/badge/events-7-orange?style=flat-square)](#3-七事件--六动作矩阵)
+[![contextlint](docs/contextlint-badge.svg)](https://github.com/rzj5/contextlint) — 指令文件静态检查 **100/100 (A)**
 
 <sub>维护者 **rzj5** · 冉志坚</sub>
 
